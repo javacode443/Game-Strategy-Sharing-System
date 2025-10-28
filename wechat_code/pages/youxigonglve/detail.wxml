@@ -1,0 +1,201 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#6484ff30'   indicator-active-color="#ffffff"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+<view class="price-box">
+<view  wx:if="{{islike}}" class="iconfont icon-likefill2  storeUp"  bind:tap="cancelLikeTap"></view>
+<view wx:else="" class="iconfont   icon-likeline2 cancel-storeUp"   bind:tap="likeTap"></view>
+</view>
+
+<view class="detail-item-box" >
+<view class="detail-item-label">游戏名称：</view>
+<view class="detail-item-text">{{detailList.youximingcheng}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">游戏分类：</view>
+<view class="detail-item-text">{{detailList.youxifenlei}}</view>
+</view>
+
+
+<view class="detail-detail-img-box">
+<view class="detail-item-label">游戏图片：</view>
+<image class="detail-detail-img-img" wx:if="detailList.youxitupian"  src="{{baseURL+picture[0]}}"></image>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">游戏平台：</view>
+<view class="detail-item-text">{{detailList.youxipingtai}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">游戏背景：</view>
+<view class="detail-item-text">{{detailList.youxibeijing}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">角色扮演：</view>
+<view class="detail-item-text">{{detailList.jiaosebanyan}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">角色介绍：</view>
+<view class="detail-item-text">{{detailList.jiaosejieshao}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">发布日期：</view>
+<view class="detail-item-text">{{detailList.faburiqi}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">用户账号：</view>
+<view class="detail-item-text">{{detailList.yonghuzhanghao}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">用户姓名：</view>
+<view class="detail-item-text">{{detailList.yonghuxingming}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">收藏数量：</view>
+<view class="detail-item-text">{{detailList.storeupnum}}</view>
+</view>
+
+
+
+
+
+<view wx:if="{{!thumbsupnumShow  && !crazilynumShow}}" style="width: 100%;display: flex; justify-content: space-between;">
+<view   class="detail-zan-box">
+<view  class="detail-zan-lable">赞：</view>
+<view class="detail-zan-content-box">
+    <view class="detail-zan-content-num">{{detailList.thumbsupnum}}</view>
+    <view  class="iconfont icon-thumb-up-line2  detail-zan-content-icon"    bind:tap="thumbsupnumTap"></view>
+</view>
+</view>
+<view class="detail-cai-box"   wx:if="{{!thumbsupnumShow  && !crazilynumShow}}">
+<view  class="detail-cai-lable">踩：</view>
+<view class="detail-cai-content-box">
+    <view class="detail-cai-content-num">{{detailList.crazilynum}}</view>
+    <view  class="detail-cai-content-icon"    class="iconfont icon-thumb-down-line2"  bind:tap="crazilynumTap"></view>
+</view>
+</view>
+
+</view>
+<view wx:else style="width: 100%">
+<view class="detail-zan-box" wx:if="{{thumbsupnumShow}}">
+<view class="detail-zan-lable">已赞：</view>
+<view class="detail-zan-content-box">
+    <view class="detail-zan-content-num">{{detailList.thumbsupnum}}</view>
+    <view  class="detail-zan-content-icon"  class="iconfont icon-thumb-up-fill3"  bind:tap="canceThumbsupnumTap"></view>
+</view>
+</view>
+
+<view class="detail-cai-box"  wx:if="{{crazilynumShow}}">
+<view class="detail-cai-lable" >已踩：</view>
+<view  class="detail-cai-content-box">
+    <view  class="detail-cai-content-num">{{detailList.crazilynum}}</view>
+    <view  class="detail-cai-content-icon"    class="iconfont  icon-thumb-down-fill2" bind:tap="cancelCrazilynumTap"></view>
+</view>
+</view>
+</view>
+
+
+
+<view class="video-box">
+<video  class="video-default" id="myVideo" :src="{{baseURL+detailList.shipin}}" controls></video>
+</view>
+
+<view class="detail-item-box">
+<view class="detail-item-label">技巧攻略</view>
+<view class="detail-item-text">{{detailList.jiqiaogonglve}}</view>
+</view>
+
+
+
+<view class="textarea-box">
+<view class="textarea-label">流程分析</view>
+<view class="textarea-text">
+    <rich-text nodes="{{detailList.liuchengfenxi}}"></rich-text>
+</view>
+</view>
+<view class="textarea-box">
+<view class="textarea-label">关键点提示</view>
+<view class="textarea-text">
+    <rich-text nodes="{{detailList.guanjiandiantishi}}"></rich-text>
+</view>
+</view>
+
+
+<view class="commment-box">
+<view class="commment-header">
+<view class="commment-title">评论</view>
+<view class="comment-add-box" bind:tap="addCommentap">
+            <view class="comment-add-icon" class="iconfont icon-xinzeng1"></view>
+    <view class="comment-add-text">添加评论</view>
+</view>
+</view>
+<view class="commment-item" wx:for="{{commmentList}}" wx:key="index">
+<view class="comment-item-user">
+    <image class="item-avatar" src="{{baseURL+item.avatarurl}}" mode="aspectFit" />
+    <view class="item-nickname">{{item.nickname}}</view>
+</view>
+<view :style='{"margin":"8rpx 0 8rpx 0","lineHeight":"48rpx","fontSize":"28rpx","color":"#666666","textIndent":"2em"}' class="text-gray text-content text-df">
+    </view>
+<view class="commment-item-box">
+    <rich-text nodes="{{item.content}}" />
+</view>
+<view class="commment-time">{{item.addtime}}</view>
+</view>
+</view>
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+
+
+
+
+</view>
+
+</view>
+</view>

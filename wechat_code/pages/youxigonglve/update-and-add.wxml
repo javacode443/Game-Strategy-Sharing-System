@@ -1,0 +1,149 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">游戏名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.youximingcheng==true}}"  placeholder="游戏名称" model:value="{{youximingcheng}}" />
+    </view>
+
+<view class="item-box">
+    <view class="item-label" >游戏分类</view>
+    <picker   class="down-item-picker"     bindchange="youxifenleiChange" value="{{youxifenleiIndex}}"  range="{{youxifenleiList}}">
+                <view class="down-item-picker-text">
+                    {{youxifenleiIndex||youxifenleiIndex==0?youxifenleiList[youxifenleiIndex]:"请选择游戏分类"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box"    bindtap="uploadyouxitupian">
+    <view   class="item-label">游戏图片</view>
+    <image  src="{{youxitupianPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >游戏平台</view>
+    <picker   class="down-item-picker"     bindchange="youxipingtaiChange" value="{{youxipingtaiIndex}}"  range="{{youxipingtaiList}}">
+                <view class="down-item-picker-text">
+                    {{youxipingtaiIndex||youxipingtaiIndex==0?youxipingtaiList[youxipingtaiIndex]:"请选择游戏平台"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">游戏背景</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.youxibeijing==true}}"  placeholder="游戏背景" model:value="{{youxibeijing}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">视频</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shipin==true}}"  placeholder="视频" model:value="{{shipin}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">角色扮演</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jiaosebanyan==true}}"  placeholder="角色扮演" model:value="{{jiaosebanyan}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">角色介绍</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jiaosejieshao==true}}"  placeholder="角色介绍" model:value="{{jiaosejieshao}}" />
+    </view>
+
+    <com-edit></com-edit>
+    <com-edit></com-edit>
+    <view class="item-box">
+        <view class="item-label">发布日期</view>
+        <picker   class="down-item-picker"    mode="date" value="{{faburiqi}}"  bindchange="faburiqiChange" >
+            <view class="down-item-picker-text">  {{faburiqi}}</view>
+        </picker>
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">用户账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuzhanghao==true}}"  placeholder="用户账号" model:value="{{yonghuzhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuxingming==true}}"  placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">收藏数量</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.storeupnum==true}}"  placeholder="收藏数量" model:value="{{storeupnum}}" />
+    </view>
+
+<view class="item-box"  >
+    <view class="item-label">技巧攻略</view>
+
+    <textarea model:value="{{jiqiaogonglve}}" placeholder="技巧攻略"     data-info="{{jiqiaogonglve}}" maxlength="300" id="jiqiaogonglve"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
